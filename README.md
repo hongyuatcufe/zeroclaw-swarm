@@ -56,21 +56,21 @@ This swarm **requires a patched build of zeroclaw**. The upstream binary from `c
 
 ## Setup
 
-### 1. Clone and patch zeroclaw
+### 1. Clone and build the patched zeroclaw
+
+All four bug fixes and PR #1085 (agentic delegate mode) are already applied in the fork.
+No manual patching required:
 
 ```bash
-git clone https://github.com/zeroclaw-labs/zeroclaw
+git clone https://github.com/hongyuatcufe/zeroclaw
 cd zeroclaw
-
-# Cherry-pick PR #1085 (agentic delegate mode)
-git fetch origin pull/1085/head:pr-1085
-git cherry-pick pr-1085
-
-# Apply the four source patches described in the "Source Patches" section,
-# then build:
 cargo build --release
 cp target/release/zeroclaw ~/.cargo/bin/zeroclaw
 ```
+
+> The upstream repo at [zeroclaw-labs/zeroclaw](https://github.com/zeroclaw-labs/zeroclaw)
+> will **not** work without the patches. See [Source Patches](#source-patches) for details
+> on what was fixed and why.
 
 ### 2. Clone this repository
 

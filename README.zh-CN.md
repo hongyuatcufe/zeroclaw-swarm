@@ -57,20 +57,20 @@
 
 ## 安装与配置
 
-### 1. 克隆并打补丁 zeroclaw
+### 1. 克隆并构建已打补丁的 zeroclaw
+
+四个 Bug 修复和 PR #1085（agentic delegate 模式）已在 fork 中全部应用，
+无需手动打补丁：
 
 ```bash
-git clone https://github.com/zeroclaw-labs/zeroclaw
+git clone https://github.com/hongyuatcufe/zeroclaw
 cd zeroclaw
-
-# Cherry-pick PR #1085（agentic delegate 模式）
-git fetch origin pull/1085/head:pr-1085
-git cherry-pick pr-1085
-
-# 按照"源码补丁"章节的说明应用四个补丁，然后构建：
 cargo build --release
 cp target/release/zeroclaw ~/.cargo/bin/zeroclaw
 ```
+
+> 上游仓库 [zeroclaw-labs/zeroclaw](https://github.com/zeroclaw-labs/zeroclaw)
+> 未打补丁，**无法**直接用于本项目。补丁内容详见[源码补丁](#源码补丁)章节。
 
 ### 2. 克隆本仓库
 
