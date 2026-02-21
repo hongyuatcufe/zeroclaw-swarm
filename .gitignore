@@ -1,0 +1,26 @@
+# API keys — NEVER commit
+.env
+
+# Runtime state — generated at runtime, not config
+*/daemon_state.json
+*/logs/
+*/workspace/
+*/memory/
+*/state/
+*/cron/
+
+# Old .zeroclaw/ subdirs (zeroclaw reads root config.toml, not .zeroclaw/)
+*/.zeroclaw/
+
+# macOS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Backup files
+*.bak
+*.backup
